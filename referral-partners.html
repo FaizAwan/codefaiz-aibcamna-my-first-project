@@ -55,26 +55,26 @@
         <p style="color:var(--muted);margin-top:14px">Referral arrangements must comply with professional conduct rules in your jurisdiction.</p>
       </div>
 
-      <form class="form-card" data-validate novalidate>
+      <form class="form-card" data-validate data-type="enquiry" data-source="Referral Partners" novalidate>
         <h3>Register as a partner</h3>
         <div class="form-group" style="margin-top:14px">
           <label for="p-name">Your full name *</label>
-          <input id="p-name" type="text" required>
+          <input id="p-name" name="name" type="text" required>
           <p class="error-text">Please enter your name.</p>
         </div>
         <div class="form-group">
           <label for="p-company">Company name *</label>
-          <input id="p-company" type="text" required>
+          <input id="p-company" name="company" type="text" required>
           <p class="error-text">Please enter your company name.</p>
         </div>
         <div class="form-group">
           <label for="p-email">Email *</label>
-          <input id="p-email" type="email" required>
+          <input id="p-email" name="email" type="email" required>
           <p class="error-text">Please enter a valid email.</p>
         </div>
         <div class="form-group">
           <label for="p-type">Partner type *</label>
-          <select id="p-type" required>
+          <select id="p-type" name="topic" required>
             <option value="">Choose a type</option>
             <option>Accountant</option>
             <option>Estate Agent</option>
@@ -86,7 +86,7 @@
         </div>
         <div class="form-group">
           <label for="p-msg">Tell us about your services *</label>
-          <textarea id="p-msg" required></textarea>
+          <textarea id="p-msg" name="message" required></textarea>
           <p class="error-text">Please describe your services.</p>
         </div>
         <button type="submit" class="btn">Submit Application</button>

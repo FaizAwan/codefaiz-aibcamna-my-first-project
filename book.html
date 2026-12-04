@@ -36,25 +36,25 @@
   <section>
     <div class="container" style="max-width:720px">
       <div>
-        <form class="form-card" data-validate novalidate>
+        <form class="form-card" data-validate data-type="booking" data-source="Book a Consultation" novalidate>
           <div class="form-group">
             <label for="b-name">Full name *</label>
-            <input id="b-name" type="text" required>
+            <input id="b-name" name="name" type="text" required>
             <p class="error-text">Please enter your name.</p>
           </div>
           <div class="form-group">
             <label for="b-email">Email *</label>
-            <input id="b-email" type="email" required>
+            <input id="b-email" name="email" type="email" required>
             <p class="error-text">Please enter a valid email.</p>
           </div>
           <div class="form-group">
             <label for="b-phone">Phone *</label>
-            <input id="b-phone" type="tel" required>
+            <input id="b-phone" name="phone" type="tel" required>
             <p class="error-text">Please enter a valid phone number.</p>
           </div>
           <div class="form-group">
             <label for="b-area">Practice area *</label>
-            <select id="b-area" required>
+            <select id="b-area" name="area" required>
               <option value="">Select an area</option>
               <option>Family Law</option>
               <option>Criminal Defence</option>
@@ -67,7 +67,7 @@
           </div>
           <div class="form-group">
             <label for="b-time">Preferred time</label>
-            <select id="b-time">
+            <select id="b-time" name="time">
               <option>Morning (9am - 12pm)</option>
               <option>Afternoon (12pm - 5pm)</option>
               <option>Evening (5pm - 7pm)</option>
@@ -75,7 +75,7 @@
           </div>
           <div class="form-group">
             <label for="b-msg">Briefly describe your situation *</label>
-            <textarea id="b-msg" required></textarea>
+            <textarea id="b-msg" name="message" required></textarea>
             <p class="error-text">Please describe your situation.</p>
           </div>
           <button type="submit" class="btn">Request Booking</button>

@@ -81,6 +81,10 @@
 }
 .admin-title { font-size: 1.45rem; margin: 0; }
 .admin-sub { color: var(--muted); font-size: .92rem; margin-top: 2px; }
+.admin-count {
+  display: inline-block; margin-left: 6px; background: var(--accent-soft); color: var(--primary);
+  padding: 2px 10px; border-radius: 999px; font-size: .8rem; font-weight: 700;
+}
 .admin-user {
   margin-left: auto; display: flex; align-items: center; gap: 10px;
   color: var(--primary); font-weight: 600; font-size: .95rem;
@@ -136,6 +140,7 @@
   padding: 13px 14px; border-bottom: 1px solid #eef1f5; color: var(--text); vertical-align: top;
 }
 .admin-table tr:hover td { background: #fbfcfe; }
+.admin-table small { color: var(--muted); }
 .msg-cell { max-width: 280px; color: var(--muted); }
 
 .badge {

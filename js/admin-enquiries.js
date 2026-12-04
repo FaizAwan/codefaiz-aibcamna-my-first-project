@@ -1,26 +1,30 @@
-// Enquiries page: search, filter, status change and delete.
+// Enquiries page: search, filter, status change, delete and live refresh.
 document.addEventListener("DOMContentLoaded", function () {
   const body = document.getElementById("enquiry-rows");
   const empty = document.getElementById("enquiry-empty");
   const search = document.getElementById("search");
   const filter = document.getElementById("filter-status");
+  const count = document.getElementById("enquiry-count");
 
   function render() {
     const term = search.value.trim().toLowerCase();
     const status = filter.value;
+    const all = LJData.getEnquiries();
 
-    const rows = LJData.getEnquiries().filter(function (e) {
-      const text = (e.name + " " + e.email + " " + e.topic).toLowerCase();
+    const rows = all.filter(function (e) {
+      const text = (e.name + " " + e.email + " " + e.topic + " " + (e.source || "") + " " + (e.company || "")).toLowerCase();
       return (!term || text.indexOf(term) !== -1) && (status === "all" || e.status === status);
     });
 
+    if (count) count.textContent = all.length + " total";
     empty.hidden = rows.length !== 0;
     body.innerHTML = rows.map(function (e) {
       return '<tr data-id="' + LJData.escape(e.id) + '">' +
         "<td>" + LJData.escape(e.name) + "</td>" +
-        "<td>" + LJData.escape(e.email) + "</td>" +
+        "<td>" + LJData.escape(e.email) + (e.phone ? "<br><small>" + LJData.escape(e.phone) + "</small>" : "") + "</td>" +
+        "<td>" + LJData.escape(e.source || "Website") + "</td>" +
         "<td>" + LJData.escape(e.topic) + "</td>" +
-        '<td class="msg-cell">' + LJData.escape(e.message) + "</td>" +
+        '<td class="msg-cell">' + LJData.escape(e.message).replace(/\n/g, "<br>") + "</td>" +
         "<td>" + LJData.escape(e.date) + "</td>" +
         '<td><select class="admin-select status-select" aria-label="Change status">' +
           statusOption("new", e.status) +
@@ -41,7 +45,6 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.target.classList.contains("status-select")) {
       const id = e.target.closest("tr").getAttribute("data-id");
       LJData.updateStatus("enquiry", id, e.target.value);
-      render();
     }
   });
 
@@ -49,11 +52,11 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.target.hasAttribute("data-delete") && confirm("Delete this enquiry?")) {
       const id = e.target.closest("tr").getAttribute("data-id");
       LJData.remove("enquiry", id);
-      render();
     }
   });
 
   search.addEventListener("input", render);
   filter.addEventListener("change", render);
+  window.addEventListener("lj:data-changed", render);
   render();
 });

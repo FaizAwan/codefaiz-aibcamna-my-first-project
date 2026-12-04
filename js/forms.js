@@ -1,5 +1,8 @@
-// Client-side validation for the contact and booking forms.
-// Valid submissions are also saved as enquiries or bookings for the admin panel.
+// Client-side validation for every form marked data-validate.
+// Valid submissions are saved to the admin panel:
+//   data-type="booking"  -> saved as a booking
+//   any other type       -> saved as an enquiry (source = data-source or page name)
+// Fields are read by their name attributes, so the mapping is explicit.
 document.querySelectorAll("form[data-validate]").forEach((form) => {
   form.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -23,43 +26,62 @@ document.querySelectorAll("form[data-validate]").forEach((form) => {
 
     const success = form.parentElement.querySelector(".form-success");
     if (valid) {
-      saveSubmission(form);
+      const saved = saveSubmission(form);
       form.reset();
-      if (success) success.style.display = "block";
+      if (success) {
+        success.textContent = saved
+          ? "Thank you! Your request has been received and we will contact you shortly."
+          : success.textContent;
+        success.style.display = "block";
+      }
     } else if (success) {
       success.style.display = "none";
     }
   });
 });
 
-// Save a valid submission to the admin data store (if it is loaded on this page).
+// Read a field value by its name attribute.
+function fieldValue(form, name) {
+  const el = form.querySelector('[name="' + name + '"]');
+  return el ? el.value.trim() : "";
+}
+
+// Save a valid submission to the admin data store.
+// Returns true when the submission was stored.
 function saveSubmission(form) {
-  if (typeof LJData === "undefined") return;
+  if (typeof LJData === "undefined") return false;
 
-  const get = (selector) => {
-    const el = form.querySelector(selector);
-    return el ? el.value.trim() : "";
-  };
+  const type = form.getAttribute("data-type") || "enquiry";
+  const source = form.getAttribute("data-source") || document.title.split("|")[0].trim();
 
-  const isBooking = form.closest("body") && location.pathname.split("/").pop() === "book.html";
-
-  if (isBooking) {
+  if (type === "booking") {
     LJData.addBooking({
-      name: get('input[type="text"]'),
-      email: get('input[type="email"]'),
-      phone: get('input[type="tel"]'),
-      area: get("select"),
-      time: form.querySelectorAll("select")[1] ? form.querySelectorAll("select")[1].value : "",
-      message: get("textarea")
+      name: fieldValue(form, "name"),
+      email: fieldValue(form, "email"),
+      phone: fieldValue(form, "phone"),
+      area: fieldValue(form, "area"),
+      time: fieldValue(form, "time"),
+      message: fieldValue(form, "message"),
+      source: source
     });
-  } else {
-    LJData.addEnquiry({
-      name: get('input[type="text"]'),
-      email: get('input[type="email"]'),
-      topic: get("select"),
-      message: get("textarea")
-    });
+    return true;
   }
+
+  // Enquiries: contact form, partner applications, retainer requests, etc.
+  const topic = fieldValue(form, "topic") || fieldValue(form, "type") || source;
+  const company = fieldValue(form, "company");
+  const message = fieldValue(form, "message");
+
+  LJData.addEnquiry({
+    name: fieldValue(form, "name"),
+    email: fieldValue(form, "email"),
+    phone: fieldValue(form, "phone"),
+    topic: topic,
+    company: company,
+    message: company ? "Company: " + company + "\n\n" + message : message,
+    source: source
+  });
+  return true;
 }
 
 // FAQ accordion

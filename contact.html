@@ -68,22 +68,22 @@
         </div>
       </div>
 
-      <form class="form-card" data-validate novalidate>
+      <form class="form-card" data-validate data-type="enquiry" data-source="Contact" novalidate>
         <h3>Send us a message</h3>
         <p style="color:var(--muted);margin:6px 0 20px;font-size:.95rem">Fields marked * are required.</p>
         <div class="form-group">
           <label for="c-name">Full name *</label>
-          <input id="c-name" type="text" required>
+          <input id="c-name" name="name" type="text" required>
           <p class="error-text">Please enter your name.</p>
         </div>
         <div class="form-group">
           <label for="c-email">Email *</label>
-          <input id="c-email" type="email" required>
+          <input id="c-email" name="email" type="email" required>
           <p class="error-text">Please enter a valid email.</p>
         </div>
         <div class="form-group">
           <label for="c-subject">Topic *</label>
-          <select id="c-subject" required>
+          <select id="c-subject" name="topic" required>
             <option value="">Choose a topic</option>
             <option>Understanding my legal rights</option>
             <option>Citizen duties question</option>
@@ -96,7 +96,7 @@
         </div>
         <div class="form-group">
           <label for="c-msg">Message *</label>
-          <textarea id="c-msg" required></textarea>
+          <textarea id="c-msg" name="message" required></textarea>
           <p class="error-text">Please write a message.</p>
         </div>
         <button type="submit" class="btn btn-dark">Send Message</button>

@@ -18,7 +18,7 @@
       <nav aria-label="Admin navigation">
         <ul class="admin-nav">
           <li><a href="index.html">&#128202; Dashboard</a></li>
-          <li><a href="enquiries.html" class="active">&#9993; Enquiries</a></li>
+          <li><a href="enquiries.html" class="active">&#9993; Inquiries</a></li>
           <li><a href="bookings.html">&#128197; Bookings</a></li>
           <li><a href="settings.html">&#9881; Settings</a></li>
         </ul>
@@ -33,8 +33,8 @@
       <header class="admin-topbar">
         <button type="button" class="admin-menu-btn" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">&#9776;</button>
         <div>
-          <h1 class="admin-title">Enquiries</h1>
-          <p class="admin-sub">Messages sent through the contact form</p>
+          <h1 class="admin-title">Inquiries</h1>
+          <p class="admin-sub">Every message sent through the website forms <span id="enquiry-count" class="admin-count"></span></p>
         </div>
         <div class="admin-user"><span class="avatar-sm">A</span> admin</div>
       </header>
@@ -42,7 +42,7 @@
       <main class="admin-content">
         <section class="admin-card">
           <div class="admin-toolbar">
-            <input type="search" id="search" class="admin-search" placeholder="Search by name, email or topic" aria-label="Search enquiries">
+            <input type="search" id="search" class="admin-search" placeholder="Search by name, email, topic or source" aria-label="Search inquiries">
             <select id="filter-status" class="admin-select" aria-label="Filter by status">
               <option value="all">All statuses</option>
               <option value="new">New</option>
@@ -53,12 +53,12 @@
           <div class="table-wrap">
             <table class="admin-table">
               <thead>
-                <tr><th>Name</th><th>Email</th><th>Topic</th><th>Message</th><th>Date</th><th>Status</th><th>Action</th></tr>
+                <tr><th>Name</th><th>Contact</th><th>Source form</th><th>Topic</th><th>Message</th><th>Date</th><th>Status</th><th>Action</th></tr>
               </thead>
               <tbody id="enquiry-rows"></tbody>
             </table>
           </div>
-          <p class="admin-empty" id="enquiry-empty" hidden>No enquiries found.</p>
+          <p class="admin-empty" id="enquiry-empty" hidden>No inquiries found. Submit a form on the website to see it here.</p>
         </section>
       </main>
     </div>
