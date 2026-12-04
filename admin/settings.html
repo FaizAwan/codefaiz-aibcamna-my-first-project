@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | Law & Justice Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <aside class="admin-sidebar" id="sidebar">
+      <a href="index.html" class="logo admin-logo">Law <span>&amp;</span> Justice</a>
+      <p class="admin-role">Admin Panel</p>
+      <nav aria-label="Admin navigation">
+        <ul class="admin-nav">
+          <li><a href="index.html">&#128202; Dashboard</a></li>
+          <li><a href="enquiries.html">&#9993; Enquiries</a></li>
+          <li><a href="bookings.html">&#128197; Bookings</a></li>
+          <li><a href="settings.html" class="active">&#9881; Settings</a></li>
+        </ul>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <a href="../index.html" class="admin-link">&larr; View website</a>
+        <button type="button" class="btn btn-outline btn-small" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-btn" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <h1 class="admin-title">Settings</h1>
+          <p class="admin-sub">Firm details and admin tools</p>
+        </div>
+        <div class="admin-user"><span class="avatar-sm">A</span> admin</div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-card">
+          <h2>Firm details</h2>
+          <form id="settings-form" class="admin-form" novalidate>
+            <div class="form-group">
+              <label for="s-firm">Firm name</label>
+              <input id="s-firm" type="text" value="Law & Justice">
+            </div>
+            <div class="form-group">
+              <label for="s-email">Contact email</label>
+              <input id="s-email" type="email" value="info@lawandjustice.com">
+            </div>
+            <div class="form-group">
+              <label for="s-phone">Phone</label>
+              <input id="s-phone" type="tel" value="+1 (555) 123-4567">
+            </div>
+            <div class="form-group">
+              <label for="s-address">Office address</label>
+              <input id="s-address" type="text" value="120 Justice Avenue, Suite 400, Metro City">
+            </div>
+            <button type="submit" class="btn btn-dark">Save Details</button>
+            <p class="admin-saved" id="settings-saved" hidden>Details saved on this device.</p>
+          </form>
+        </section>
+
+        <section class="admin-card">
+          <h2>Change admin password</h2>
+          <form id="password-form" class="admin-form" novalidate>
+            <div class="form-group">
+              <label for="p-new">New password</label>
+              <input id="p-new" type="password" minlength="4" autocomplete="new-password" required>
+            </div>
+            <div class="form-group">
+              <label for="p-confirm">Confirm new password</label>
+              <input id="p-confirm" type="password" minlength="4" autocomplete="new-password" required>
+            </div>
+            <p class="login-error" id="password-error" role="alert"></p>
+            <button type="submit" class="btn btn-dark">Update Password</button>
+            <p class="admin-saved" id="password-saved" hidden>Password updated.</p>
+          </form>
+        </section>
+
+        <section class="admin-card">
+          <h2>Data tools</h2>
+          <p class="admin-sub">Enquiries and bookings are stored on this device. Use these tools to clear demo data.</p>
+          <div class="admin-btn-row">
+            <button type="button" class="btn btn-outline btn-dark-outline" id="load-demo">Load demo data</button>
+            <button type="button" class="btn btn-outline btn-dark-outline" id="clear-data">Clear all data</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-data.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-settings.js"></script>
+</body>
+</html>

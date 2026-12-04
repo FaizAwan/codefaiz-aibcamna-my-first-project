@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bookings | Law & Justice Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-body">
+
+  <div class="admin-layout">
+
+    <aside class="admin-sidebar" id="sidebar">
+      <a href="index.html" class="logo admin-logo">Law <span>&amp;</span> Justice</a>
+      <p class="admin-role">Admin Panel</p>
+      <nav aria-label="Admin navigation">
+        <ul class="admin-nav">
+          <li><a href="index.html">&#128202; Dashboard</a></li>
+          <li><a href="enquiries.html">&#9993; Enquiries</a></li>
+          <li><a href="bookings.html" class="active">&#128197; Bookings</a></li>
+          <li><a href="settings.html">&#9881; Settings</a></li>
+        </ul>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <a href="../index.html" class="admin-link">&larr; View website</a>
+        <button type="button" class="btn btn-outline btn-small" data-logout>Log out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-btn" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">&#9776;</button>
+        <div>
+          <h1 class="admin-title">Bookings</h1>
+          <p class="admin-sub">Free consultation requests</p>
+        </div>
+        <div class="admin-user"><span class="avatar-sm">A</span> admin</div>
+      </header>
+
+      <main class="admin-content">
+        <section class="admin-card">
+          <div class="admin-toolbar">
+            <input type="search" id="search" class="admin-search" placeholder="Search by name, email or practice area" aria-label="Search bookings">
+            <select id="filter-status" class="admin-select" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="completed">Completed</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Name</th><th>Phone</th><th>Practice area</th><th>Preferred time</th><th>Date</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody id="booking-rows"></tbody>
+            </table>
+          </div>
+          <p class="admin-empty" id="booking-empty" hidden>No bookings found.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-data.js"></script>
+  <script src="../js/admin-layout.js"></script>
+  <script src="../js/admin-bookings.js"></script>
+</body>
+</html>

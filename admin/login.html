@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login | Law & Justice</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="admin-login-body">
+
+  <main class="login-wrap">
+    <div class="login-card">
+      <a href="../index.html" class="logo login-logo">Law <span>&amp;</span> Justice</a>
+      <p class="eyebrow">Admin Panel</p>
+      <h1 class="login-title">Sign in</h1>
+      <p class="login-sub">Enter your admin credentials to continue.</p>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <p class="login-error" id="login-error" role="alert">Invalid username or password.</p>
+        <button type="submit" class="btn btn-dark btn-block">Sign In</button>
+      </form>
+
+      <p class="login-hint">Demo credentials: <strong>admin</strong> / <strong>admin</strong></p>
+      <p class="login-back"><a href="../index.html">&larr; Back to website</a></p>
+    </div>
+  </main>
+
+  <script src="../js/admin-auth.js"></script>
+  <script src="../js/admin-login.js"></script>
+</body>
+</html>
