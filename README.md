@@ -1,2 +1,5 @@
-# codefaiz-aibcamna-my-first-project
-Advocate Amna by Amna
+# Advocate Amna
+
+Built by **Amna** with CodeFaiz Studio.
+
+Live website: https://codefaiz.smartestdeveloper.tech/aibcamna/my-first-project/

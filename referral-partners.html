@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Referral Partners | Law & Justice</title>
+  <meta name="description" content="Join the Law & Justice referral network for accountants, landlords, HR consultants and other professionals.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="container nav">
+      <a href="index.html" class="logo">Law <span>&</span> Justice</a>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="practice-areas.html">Practice Areas</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="case-results.html">Results</a></li>
+        <li><a href="team.html">Team</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>Referral Partner Network</h1>
+      <p>Work with us to give your clients trusted legal support.</p>
+    </div>
+  </div>
+
+  <section>
+    <div class="container grid">
+      <div class="card"><div class="icon">&#128188;</div><h3>Accountants</h3><p>Refer clients with contract, tax-related or dispute questions.</p></div>
+      <div class="card"><div class="icon">&#127968;</div><h3>Estate Agents</h3><p>Connect buyers and sellers with conveyancing and lease support.</p></div>
+      <div class="card"><div class="icon">&#129309;</div><h3>HR Consultants</h3><p>Send employers who need policy reviews or dismissal advice.</p></div>
+      <div class="card"><div class="icon">&#127891;</div><h3>Universities</h3><p>Partner on student advice, clinics and legal education events.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container contact-layout">
+      <div>
+        <h2>How the Partnership Works</h2>
+        <ul style="color:var(--muted);margin-top:14px">
+          <li>1. Refer a client using our simple form</li>
+          <li>2. We contact the client within 24 hours</li>
+          <li>3. You receive an update once the case is in progress</li>
+          <li>4. Referral fees are handled under our written partner agreement</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:14px">Referral arrangements must comply with professional conduct rules in your jurisdiction.</p>
+      </div>
+
+      <form class="form-card" data-validate novalidate>
+        <h3>Register as a partner</h3>
+        <div class="form-group" style="margin-top:14px">
+          <label for="p-name">Your full name *</label>
+          <input id="p-name" type="text" required>
+          <p class="error-text">Please enter your name.</p>
+        </div>
+        <div class="form-group">
+          <label for="p-company">Company name *</label>
+          <input id="p-company" type="text" required>
+          <p class="error-text">Please enter your company name.</p>
+        </div>
+        <div class="form-group">
+          <label for="p-email">Email *</label>
+          <input id="p-email" type="email" required>
+          <p class="error-text">Please enter a valid email.</p>
+        </div>
+        <div class="form-group">
+          <label for="p-type">Partner type *</label>
+          <select id="p-type" required>
+            <option value="">Choose a type</option>
+            <option>Accountant</option>
+            <option>Estate Agent</option>
+            <option>HR Consultant</option>
+            <option>University / Education</option>
+            <option>Other professional</option>
+          </select>
+          <p class="error-text">Please choose a partner type.</p>
+        </div>
+        <div class="form-group">
+          <label for="p-msg">Tell us about your services *</label>
+          <textarea id="p-msg" required></textarea>
+          <p class="error-text">Please describe your services.</p>
+        </div>
+        <button type="submit" class="btn">Submit Application</button>
+        <div class="form-success">Thank you! We will review your application and get back to you.</div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><h4>Law & Justice</h4><p>Trusted legal support since 2009.</p></div>
+      <div><h4>Quick Links</h4><ul><li><a href="services.html">Services</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+      <div><h4>Firm</h4><ul><li><a href="about.html">About Us</a></li><li><a href="team.html">Our Team</a></li><li><a href="careers.html">Careers</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>info@lawandjustice.com</li><li>+1 (555) 123-4567</li><li><a href="contact.html">Visit Contact Page</a></li></ul></div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Law & Justice. All rights reserved.</p>
+      <p class="disclaimer">Information on this website is general and is not legal advice.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/forms.js"></script>
+</body>
+</html>
